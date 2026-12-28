@@ -23,7 +23,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 
 import frappe
-from frappe.utils import strip_html
+from frappe.utils import cint, strip_html
 from jsonschema import Draft202012Validator
 
 from sketch import annotations as page_annotations
@@ -92,7 +92,7 @@ def call_tool(name: str, arguments: dict) -> dict:
 	This is the one seat that sees every tool, so it is where the `tool_call`
 	event is recorded. It counts the handler alone, not the transport.
 	"""
-	tool = TOOLS[name]
+	tool = offered()[name]
 	started = time.monotonic()
 	frappe.db.savepoint("mcp_tool")
 	try:
@@ -409,6 +409,50 @@ def do_create_prototype(args: dict) -> ToolResult:
 
 	doc = prototype.create(title)
 	payload = record(doc)
+	return ToolResult(text=as_json(payload), structured=payload)
+
+
+#: The file `create_page` puts its one file in, and the two around it that the Runtime needs. The shell keeps the page in
+#: place whatever the route is: a plain link to `#part` is a route here, and with a `<RouterView />` it empties the page.
+PAGE = "src/pages/Page.vue"
+PAGE_SHELL = {
+	"src/App.vue": """<script setup>
+import { nextTick, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import Page from './pages/Page.vue'
+
+// A link to #part changes the route. The page stays, and that part comes into view.
+const route = useRoute()
+const show = async () => {
+  await nextTick()
+  document.getElementById(route.path.slice(1))?.scrollIntoView()
+}
+watch(() => route.path, show, { immediate: true })
+</script>
+
+<template>
+  <Page />
+</template>
+""",
+	"src/router.ts": "import Page from './pages/Page.vue'\n\nexport default [{ path: '/', component: Page }]\n",
+}
+
+
+def do_create_page(args: dict) -> ToolResult:
+	"""One call from a title and one .vue file to a committed Prototype with a link.
+
+	What it leaves is an ordinary Prototype, so every other tool works on it and it can grow more pages.
+	"""
+	prompt = user_prompt(args)
+	doc = prototype.create(args["name"])
+	files = [
+		{"path": path, "content": content} for path, content in {**PAGE_SHELL, PAGE: args["vue"]}.items()
+	]
+	versions.note_write(doc.name, prototype_files.write_files(doc.name, files), set())
+	versions.commit(doc, prompt)
+	build_state.settle(doc.name)
+	thumbnails.request_refresh(doc.name)
+	payload = {**record(doc), "page": PAGE}
 	return ToolResult(text=as_json(payload), structured=payload)
 
 
@@ -1530,5 +1574,47 @@ def close_input_objects(schema: dict) -> None:
 
 
 TOOLS = build_tools()
-for tool in TOOLS.values():
+
+#: Offered only on a site whose config holds `"one_call_pages": 1`, so it stays out of TOOLS.
+PAGE_TOOL = Tool(
+	name="create_page",
+	description="Make a page to read or look at (a report, a plan, a dashboard, slides, a small calculator) from one .vue file, in one call: it is saved, committed and has a link when this returns. No router, no App.vue, no other files. Use frappe-ui components and tokens, as in any Prototype. The link opens for the user alone until set_public. Change the page with edit_file on `page`, then commit. For an app with several screens use create_prototype.",
+	parameters={
+		"type": "object",
+		"properties": {
+			"name": {
+				"type": "string",
+				"minLength": 1,
+				"description": "The title. The URL comes from it and never changes.",
+			},
+			"vue": {
+				"type": "string",
+				"minLength": 1,
+				"description": "The whole page as one Vue single-file component.",
+			},
+			"prompt": {
+				"type": "string",
+				"minLength": 1,
+				"description": "The user's message for this request, word for word.",
+			},
+		},
+		"required": ["name", "vue", "prompt"],
+	},
+	handler=do_create_page,
+	output_schema={
+		**RECORD_SCHEMA,
+		"properties": {
+			**RECORD_SCHEMA["properties"],
+			"page": {"type": "string", "description": "The path of the page's file, for edit_file."},
+		},
+		"required": [*RECORD_SCHEMA["required"], "page"],
+	},
+)
+
+for tool in [*TOOLS.values(), PAGE_TOOL]:
 	close_input_objects(tool.parameters)
+
+
+def offered() -> dict[str, Tool]:
+	"""The tools this site has."""
+	return {**TOOLS, PAGE_TOOL.name: PAGE_TOOL} if cint(frappe.conf.get("one_call_pages")) == 1 else TOOLS
