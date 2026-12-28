@@ -10,7 +10,6 @@
   "title",
   "slug",
   "pin",
-  "kind",
   "moved_from_pin",
   "is_public",
   "tree_modified",
@@ -43,16 +42,6 @@
    "label": "Pin",
    "read_only": 1,
    "reqd": 1
-  },
-  {
-   "default": "Vue",
-   "description": "Vue: frappe-ui source a Runtime renders. HTML: a plain page served as its own files (sketch/html_page.py).",
-   "fieldname": "kind",
-   "fieldtype": "Select",
-   "hidden": 1,
-   "label": "Kind",
-   "options": "Vue\nHTML",
-   "set_only_once": 1
   },
   {
    "description": "The Pin a retired Runtime left behind. Set by the patch that moved it, cleared when the owner dismisses the notice.",
@@ -111,7 +100,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-28 00:00:00.000000",
+ "modified": "2026-12-15 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Sketch",
  "name": "Sketch Prototype",

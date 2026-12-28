@@ -85,7 +85,7 @@ def _version_key(version: str):
 		return (0, version)
 
 
-def create(title: str, pin: str | None = None, kind: str = "Vue") -> "frappe.model.document.Document":
+def create(title: str, pin: str | None = None) -> "frappe.model.document.Document":
 	"""Create a Sketch Prototype for the session user. Does not create the directory.
 
 	`pin` defaults to `newest_pin()`. The controller (`SketchPrototype.before_insert`
@@ -95,7 +95,6 @@ def create(title: str, pin: str | None = None, kind: str = "Vue") -> "frappe.mod
 	doc = frappe.new_doc("Sketch Prototype")
 	doc.title = (title or "").strip()
 	doc.pin = pin
-	doc.kind = kind
 	doc.is_public = 0
 	doc.insert()
 	return doc

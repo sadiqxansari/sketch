@@ -36,7 +36,6 @@ from sketch import (
 	badges,
 	build_state,
 	comments,
-	html_page,
 	prototype,
 	prototype_files,
 	prototype_theme,
@@ -195,7 +194,7 @@ class SketchViewerRenderer(BaseRenderer):
 			return False
 
 		self.doc = prototype.resolve_public(parts[1], parts[2])
-		if not self.doc or (html_page.is_html(self.doc) and not html_page.enabled()):
+		if not self.doc:
 			return False
 
 		self.username = parts[1]
@@ -266,9 +265,6 @@ class SketchViewerRenderer(BaseRenderer):
 		if self.mode == "shell":
 			return self.render_shell()
 
-		if html_page.is_html(self.doc):
-			return self.redirect_to_html_page()
-
 		# The two error branches below carry no Prototype source and run no
 		# script, so the sandbox changes nothing a reader sees. They still take
 		# the same headers as the document: one rule for the whole renderer is
@@ -295,15 +291,6 @@ class SketchViewerRenderer(BaseRenderer):
 
 		# The frame is not counted: the shell counted this open, and the frame is the same reader a moment later.
 		return self.build_response(body, 200, self.response_headers())
-
-	def redirect_to_html_page(self):
-		"""An HTML page is served from a folder of its own (sketch/html_page.py), which this request may now enter."""
-		checked = self.mode == "check"
-		if checked:
-			self.count_open()
-
-		location = html_page.frame_url(self.doc, self.username, checked)
-		return self.build_response("", 302, {**self.response_headers(), "Location": location})
 
 	def count_open(self) -> None:
 		"""Record one open of this Prototype: the reader's badges and the Viewer event.

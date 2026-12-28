@@ -121,7 +121,6 @@ home_page = "sketch"
 page_renderer = [
 	"sketch.runtime_assets.SketchRuntimeRenderer",
 	"sketch.viewer.SketchViewerRenderer",
-	"sketch.html_page.SketchHtmlFileRenderer",
 	"sketch.profile_link.ProfileLinkRenderer",
 	"sketch.thumbnail.SketchThumbnailRenderer",
 	"sketch.mcp.http.McpPageRenderer",

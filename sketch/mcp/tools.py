@@ -15,8 +15,6 @@ Tools with structured output declare an `outputSchema` and answer with
 `structuredContent`. `isError` is explicit, never guessed from the text.
 """
 
-import base64
-import binascii
 import json
 import os
 import re
@@ -35,7 +33,6 @@ from sketch import (
 	checkd,
 	comments,
 	events,
-	html_page,
 	prototype,
 	prototype_files,
 	sharing,
@@ -95,7 +92,7 @@ def call_tool(name: str, arguments: dict) -> dict:
 	This is the one seat that sees every tool, so it is where the `tool_call`
 	event is recorded. It counts the handler alone, not the transport.
 	"""
-	tool = offered()[name]
+	tool = TOOLS[name]
 	started = time.monotonic()
 	frappe.db.savepoint("mcp_tool")
 	try:
@@ -413,30 +410,6 @@ def do_create_prototype(args: dict) -> ToolResult:
 	doc = prototype.create(title)
 	payload = record(doc)
 	return ToolResult(text=as_json(payload), structured=payload)
-
-
-def do_create_html_page(args: dict) -> ToolResult:
-	"""One call makes the page: its row, `index.html` and the files beside it."""
-	files = [{"path": html_page.INDEX, "content": args["html"]}]
-	files += [{"path": f["path"], "content": file_content(f)} for f in args.get("files") or []]
-	doc = prototype.create(args["name"], kind=html_page.KIND)
-	written = prototype_files.write_files(doc.name, files)
-	versions.note_write(doc.name, written, set())
-	payload = {**record(doc), "files": written}
-	return ToolResult(text=as_json(payload), structured=payload)
-
-
-def file_content(entry: dict) -> str | bytes:
-	if ("content" in entry) == ("data_base64" in entry):
-		frappe.throw(frappe._("{0}: send content or data_base64, one of the two").format(entry["path"]))
-
-	if "content" in entry:
-		return entry["content"]
-
-	try:
-		return base64.b64decode(entry["data_base64"], validate=True)
-	except binascii.Error:
-		frappe.throw(frappe._("{0}: data_base64 is not valid base64").format(entry["path"]))
 
 
 def do_list_files(args: dict) -> ToolResult:
@@ -1557,43 +1530,5 @@ def close_input_objects(schema: dict) -> None:
 
 
 TOOLS = build_tools()
-
-#: Offered only on a site with `sketch_html_pages` set (sketch/html_page.py).
-HTML_PAGE_TOOL = Tool(
-	name="create_html_page",
-	description="Create an HTML page from one complete HTML document, with the images and other files it names by relative path. Returns its record with the url. Change it afterwards with edit_file, edit_files, write_files and commit, like a Prototype. Libraries load from cdnjs, jsDelivr npm, unpkg, Tailwind, jQuery and Plotly, fonts from Google Fonts; every other outside request is blocked.",
-	parameters={
-		"type": "object",
-		"properties": {
-			"name": {"type": "string", "minLength": 1, "description": "The display name. The URL comes from it and never changes."},
-			"html": {"type": "string", "minLength": 1, "description": "The whole document, stored as index.html."},
-			"files": {
-				"type": "array",
-				"maxItems": prototype_files.MAX_BATCH_FILES - 1,
-				"items": {
-					"type": "object",
-					"properties": {
-						"path": {"type": "string", "description": "Relative, as the page names it: images/plan.png."},
-						"content": {"type": "string", "description": "A text file."},
-						"data_base64": {"type": "string", "description": "An image or other binary file."},
-					},
-					"required": ["path"],
-				},
-			},
-		},
-		"required": ["name", "html"],
-	},
-	handler=do_create_html_page,
-	output_schema={
-		**RECORD_SCHEMA,
-		"properties": {**RECORD_SCHEMA["properties"], "files": {"type": "array", "items": {"type": "string"}}},
-	},
-)
-
-for tool in [*TOOLS.values(), HTML_PAGE_TOOL]:
+for tool in TOOLS.values():
 	close_input_objects(tool.parameters)
-
-
-def offered() -> dict[str, Tool]:
-	"""The tools this site has."""
-	return {**TOOLS, HTML_PAGE_TOOL.name: HTML_PAGE_TOOL} if html_page.enabled() else TOOLS

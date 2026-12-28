@@ -411,7 +411,7 @@ def folders_of(paths) -> set[str]:
 
 
 def write_files(name: str, files: list[dict]) -> list[str]:
-	"""Write each {"path", "content"}, `content` text or bytes. Creates parent directories.
+	"""Write each {"path", "content"}. Creates parent directories.
 
 	Every path is joined and every size measured before the first open, so a
 	batch that breaks a quota writes no file at all (`preflight`).
@@ -425,16 +425,22 @@ def write_files(name: str, files: list[dict]) -> list[str]:
 		if content is None:
 			frappe.throw(frappe._("File {0} has no content").format(rel), frappe.ValidationError)
 
-		data = content if isinstance(content, bytes) else content.encode("utf-8")
-		planned.append({"path": rel, "absolute": safe_join(name, rel), "bytes": len(data), "data": data})
+		planned.append(
+			{
+				"path": rel,
+				"absolute": safe_join(name, rel),
+				"bytes": len(content.encode("utf-8")),
+				"content": content,
+			}
+		)
 
 	preflight(name, planned)
 
 	written = []
 	for entry in planned:
 		os.makedirs(os.path.dirname(entry["absolute"]), exist_ok=True)
-		with open(entry["absolute"], "wb") as handle:
-			handle.write(entry["data"])
+		with open(entry["absolute"], "w", encoding="utf-8") as handle:
+			handle.write(entry["content"])
 
 		written.append(entry["path"])
 
