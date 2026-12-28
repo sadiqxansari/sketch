@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kite club numbers</title>
+<style>
+:root{--bg:#f7f7f8;--card:#fff;--ink:#1c1c20;--soft:#6c6c76;--line:#e5e5ea;--a:#2f6fde;--b:#e08a2c;--up:#1c7c54;--down:#b3382c}
+@media (prefers-color-scheme:dark){:root{--bg:#131316;--card:#1c1c20;--ink:#ececf0;--soft:#9d9da8;--line:#303036;--a:#78a6f5;--b:#f0ac62;--up:#6cc79c;--down:#ef8d82}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 24px}
+header{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px;gap:16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+header p{margin:2px 0 0;color:var(--soft)}
+.seg{display:inline-flex;background:var(--line);border-radius:8px;padding:2px}
+.seg button{border:0;background:none;color:var(--soft);font:inherit;padding:4px 12px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.kpi span{color:var(--soft)}
+.kpi b{display:block;font-size:26px;line-height:1.3;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}
+.charts{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 12px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--soft);font-size:11px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-weight:500}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>Kite club numbers</h1><p>April to September. All figures are invented.</p></div>
+<div class="seg" role="group" aria-label="Measure"><button data-m="flights" aria-pressed="true">Flights</button><button data-m="members" aria-pressed="false">Members</button></div></header>
+<section class="kpis" id="kpis"></section>
+<section class="charts">
+<div class="card"><h2 id="lineTitle">Flights per month</h2><svg id="line" viewBox="0 0 640 260" role="img" aria-label="Line chart by month"></svg></div>
+<div class="card"><h2>Repairs by cause</h2><svg id="bars" viewBox="0 0 400 260" role="img" aria-label="Bar chart of repairs"></svg></div>
+</section>
+<section class="card"><h2>Most active members</h2><table><thead><tr><th>Member</th><th>Favourite kite</th><th class="n">Flights</th><th class="n">Best time, min</th><th class="n">Repairs</th></tr></thead><tbody id="rows"></tbody></table></section>
+</div>
+<script>
+const months=['Apr','May','Jun','Jul','Aug','Sep'];
+const data={flights:[14,22,31,38,19,20],members:[18,21,26,33,34,36]};
+const kpis=[['Flights',144,'+18% on last year','up'],['Active members',36,'+6 since April','up'],['Median time aloft','22 min','+4 min','up'],['Repairs',60,'+11 on last year','down']];
+const causes=[['Spar end',27],['Folded corner',13],['Snapped spar',11],['Torn in the air',9]];
+const members=[['Ada','Washi diamond',21,44,2],['Bo','Kraft delta',18,29,5],['Cleo','Tissue star',16,33,9],['Dev','Washi diamond',15,41,1],['Eli','Newsprint sled',13,19,7],['Fay','Washi delta',12,38,2],['Gus','Kraft diamond',9,24,3],['Hana','Tissue diamond',8,26,6]];
+document.getElementById('kpis').innerHTML=kpis.map(([l,v,d,c])=>`<div class="card kpi"><span>${l}</span><b>${v}</b><span class="${c}">${d}</span></div>`).join('');
+document.getElementById('rows').innerHTML=members.map(m=>'<tr>'+m.map((c,i)=>`<td${i>1?' class="n"':''}>${c}</td>`).join('')+'</tr>').join('');
+function line(key){
+  const v=data[key],max=40,x=i=>44+i*112,y=n=>220-n/max*190;
+  let s='';
+  for(const t of [0,10,20,30,40]) s+=`<line x1="44" x2="620" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="34" y="${y(t)+4}" text-anchor="end">${t}</text>`;
+  s+=`<polyline fill="none" stroke="var(--a)" stroke-width="2.5" points="${v.map((n,i)=>x(i)+','+y(n)).join(' ')}"/>`;
+  s+=v.map((n,i)=>`<circle cx="${x(i)}" cy="${y(n)}" r="4" fill="var(--a)"><title>${months[i]}: ${n}</title></circle><text x="${x(i)}" y="246" text-anchor="middle">${months[i]}</text>`).join('');
+  document.getElementById('line').innerHTML=s;
+  document.getElementById('lineTitle').textContent=(key=='flights'?'Flights':'Members')+' per month';
+}
+document.getElementById('bars').innerHTML=causes.map(([l,n],i)=>`<text x="0" y="${34+i*60}">${l}</text><rect x="0" y="${42+i*60}" width="${n/27*350}" height="16" rx="4" fill="var(--b)"/><text x="${n/27*350+8}" y="${54+i*60}">${n}</text>`).join('');
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(o=>o.setAttribute('aria-pressed',o==b));line(b.dataset.m)});
+line('flights');
+</script>
+</body>
+</html>

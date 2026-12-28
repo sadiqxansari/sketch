@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kite calculator</title>
+<style>
+:root{--bg:#f6f6f7;--card:#fff;--ink:#1c1c20;--soft:#6c6c76;--line:#dedee4;--accent:#2456a6}
+@media (prefers-color-scheme:dark){:root{--bg:#131316;--card:#1c1c20;--ink:#ececf0;--soft:#9d9da8;--line:#36363d;--accent:#8fb4f0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px}
+h1{font-size:24px;margin:0 0 4px}
+.lead{color:var(--soft);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+label{display:block;font-size:13px;color:var(--soft);margin-bottom:14px}
+input,select{display:block;width:100%;margin-top:4px;font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+dl{margin:0}
+dl div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft)}dd{margin:0;font-variant-numeric:tabular-nums}
+.total{font-size:30px;font-weight:600;margin:0 0 8px}
+.warn{color:#b3382c;font-size:14px;margin:12px 0 0}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Kite calculator</h1>
+<p class="lead">Size a diamond kite and see what the paper will cost.</p>
+<div class="grid">
+<form class="card" onsubmit="return false">
+<label>Kite height, cm<input id="h" type="number" min="20" max="150" value="60"></label>
+<label>How many kites<input id="n" type="number" min="1" max="500" value="24"></label>
+<label>Paper<select id="p"><option value="0">Newsprint, free</option><option value="1.1">Kraft, 1.10 a kite</option><option value="0.65">Tissue, 0.65 a kite</option><option value="4.95" selected>Washi, 4.95 a kite</option></select></label>
+<label>Wind, km/h<input id="w" type="number" min="0" max="60" value="16"></label>
+</form>
+<div class="card" aria-live="polite">
+<p class="total" id="total"></p>
+<dl><div><dt>Width</dt><dd id="width"></dd></div><div><dt>Tail</dt><dd id="tail"></dd></div><div><dt>Bamboo per kite</dt><dd id="spar"></dd></div><div><dt>Paper area, all kites</dt><dd id="area"></dd></div></dl>
+<p class="warn" id="warn"></p>
+</div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function run(){
+  const h=+$('h').value||0,n=+$('n').value||0,p=+$('p').value,w=+$('w').value||0,width=h*5/6;
+  $('total').textContent=(p*n*(h/60)**2).toFixed(2);
+  $('width').textContent=width.toFixed(0)+' cm';
+  $('tail').textContent=(h*4/100).toFixed(1)+' m';
+  $('spar').textContent=((h+width)/100).toFixed(2)+' m';
+  $('area').textContent=(h*width/2/10000*n*1.15).toFixed(1)+' m²';
+  $('warn').textContent=w<9?'Not enough wind. Below 9 km/h you will have to run.':w>28?'Too much wind. Above 28 km/h the spars bend.':h>90?'Taller than 90 cm needs a permit on the hill.':'';
+}
+document.querySelectorAll('input,select').forEach(e=>e.oninput=run);run();
+</script>
+</body>
+</html>

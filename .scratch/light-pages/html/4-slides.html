@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring open day</title>
+<style>
+:root{--bg:#fdfcf9;--ink:#1f1f1c;--soft:#6b6a63;--accent:#c2491d;--line:#e6e2d6}
+@media (prefers-color-scheme:dark){:root{--bg:#171613;--ink:#efece3;--soft:#a5a297;--accent:#f0875d;--line:#36342d}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:24px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+section{position:absolute;inset:0;padding:8vh 9vw;display:none;flex-direction:column;justify-content:center}
+section.on{display:flex}
+h1{font-size:72px;line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:48px;line-height:1.15;margin:0 0 28px;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:900px}
+.soft{color:var(--soft)}
+ul{margin:0;padding-left:1.1em}
+li{margin:10px 0}
+.big{font-size:150px;line-height:1;font-weight:700;color:var(--accent);margin:0}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cols div{border-top:3px solid var(--accent);padding-top:14px}
+.cols b{display:block;font-size:28px}
+.cols span{color:var(--soft);font-size:20px}
+footer{position:fixed;left:9vw;right:9vw;bottom:24px;display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--soft)}
+footer button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;padding:4px 12px;cursor:pointer}
+@media(max-width:760px){body{font-size:18px}h1{font-size:42px}h2{font-size:30px}.big{font-size:90px}.cols{grid-template-columns:1fr;gap:14px}}
+@media print{body{overflow:visible}section{display:flex;position:static;height:100vh;break-after:page}footer{display:none}}
+</style>
+</head>
+<body>
+<section class="on"><h1>Spring open day</h1><p class="soft">What we will do on Sunday 19 April, and what we need from you</p></section>
+<section><h2>Last year, in one number</h2><p class="big">63</p><p>people came. Eleven of them are still members.</p></section>
+<section><h2>The day has three parts</h2><div class="cols"><div><b>10:00 Build</b><span>Everyone makes a washi diamond. 45 minutes, twelve to a table.</span></div><div><b>11:30 Fly</b><span>Top path only. One helper for every four beginners.</span></div><div><b>13:00 Eat</b><span>Soup by the shed. Sign-up sheet next to the bread.</span></div></div></section>
+<section><h2>What went wrong last time</h2><ul><li>We ran out of tails after 40 kites</li><li>Two groups launched from the north slope and lost every kite</li><li>Nobody took names, so we could not write to anyone</li></ul></section>
+<section><h2>What we do differently</h2><ul><li>80 tails, cut and bagged by Friday</li><li>A rope across the north slope</li><li>Names at the gate, before the paper</li></ul></section>
+<section><h2>We need 14 helpers</h2><p>Six at the tables, five on the hill, two on soup, one at the gate.</p><p class="soft">Nine have said yes. Five to go.</p></section>
+<section><h1>Can you give us a Sunday?</h1><p>Tell Fay by 5 April. If the wind is over 28 km/h we do it all again on 26 April.</p></section>
+<footer><span id="n">1 / 7</span><span><button id="prev" aria-label="Previous slide">←</button> <button id="next" aria-label="Next slide">→</button></span></footer>
+<script>
+const all=[...document.querySelectorAll('section')];let i=0;
+function go(k){i=Math.max(0,Math.min(all.length-1,k));all.forEach((s,j)=>s.classList.toggle('on',j==i));document.getElementById('n').textContent=`${i+1} / ${all.length}`}
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key=='Home')go(0);if(e.key=='End')go(all.length-1)});
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where should the kites live?</title>
+<style>
+:root{--bg:#fff;--ink:#1c1d20;--soft:#686a72;--line:#e5e6ea;--good:#1c7c54;--goodbg:#eaf6f0;--bad:#b3382c;--badbg:#fbeeec;--tint:#f5f6f8}
+@media (prefers-color-scheme:dark){:root{--bg:#141518;--ink:#ebecef;--soft:#9b9ea8;--line:#303238;--good:#6cc79c;--goodbg:#15291f;--bad:#ef8d82;--badbg:#321b18;--tint:#1d1e22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:48px 24px}
+h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+h2{font-size:19px;margin:40px 0 12px}
+.lead{color:var(--soft);margin:0 0 24px;max-width:640px}
+.pick{border:1px solid var(--good);background:var(--goodbg);border-radius:10px;padding:16px 20px}
+.pick p{margin:4px 0 0}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:16px}
+.opt h3{margin:0 0 4px;font-size:16px}
+.opt p{margin:0;color:var(--soft);font-size:14px}
+.tag{display:inline-block;font-size:12px;border-radius:99px;padding:1px 8px;margin-bottom:8px;background:var(--tint);color:var(--soft)}
+.tag.y{background:var(--goodbg);color:var(--good)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:500}
+.g{color:var(--good)}.b{color:var(--bad)}
+ol.time{list-style:none;padding:0;margin:0}
+ol.time li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+ol.time span{color:var(--soft)}
+@media(max-width:720px){.opts{grid-template-columns:1fr}.scroll{overflow-x:auto}}
+</style>
+</head>
+<body>
+<main>
+<h1>Where should the kites live?</h1>
+<p class="lead">The garden shed leaks and the lease ends on 31 March. Three places could take 60 kites, the repair bench and the line winder.</p>
+<div class="pick"><strong>Recommendation: rent half the boat house.</strong><p>It is dry, it is 200 metres from the hill, and it costs 45 a month. The school is free, but we could not get in on Sundays, when 7 of 10 flights happen.</p></div>
+<h2>The options</h2>
+<div class="opts">
+<div class="opt"><span class="tag y">Recommended</span><h3>A. Boat house</h3><p>Share with the rowing club. Our half has a lock, a bench and light until 21:00.</p></div>
+<div class="opt"><span class="tag">Free</span><h3>B. School store room</h3><p>Dry and warm, with a caretaker who locks up at 16:00 and all weekend.</p></div>
+<div class="opt"><span class="tag">Most work</span><h3>C. Fix the shed</h3><p>New roof and a longer lease. Ours alone, and still 900 metres from the hill.</p></div>
+</div>
+<h2>Side by side</h2>
+<div class="scroll"><table><thead><tr><th></th><th>A. Boat house</th><th>B. School</th><th>C. Shed</th></tr></thead><tbody>
+<tr><th>First-year cost</th><td>540</td><td class="g">0</td><td class="b">1,870</td></tr>
+<tr><th>Each year after</th><td>540</td><td class="g">0</td><td>240</td></tr>
+<tr><th>Open on Sundays</th><td class="g">Yes</td><td class="b">No</td><td class="g">Yes</td></tr>
+<tr><th>Walk to the hill</th><td class="g">200 m</td><td>1.4 km</td><td>900 m</td></tr>
+<tr><th>Room for</th><td>75 kites</td><td class="b">40 kites</td><td>60 kites</td></tr>
+<tr><th>Ready by</th><td class="g">1 March</td><td class="g">1 February</td><td class="b">Mid May</td></tr>
+<tr><th>If it goes wrong</th><td>One month's notice</td><td>Leave the same day</td><td class="b">The roof money is gone</td></tr></tbody></table></div>
+<h2>The plan</h2>
+<ol class="time">
+<li><span>12 January</span><div><strong>Members vote.</strong> Simple majority, by post or on the night.</div></li>
+<li><span>20 January</span><div><strong>Sign for the boat house.</strong> Two months' deposit, 90.</div></li>
+<li><span>1 March</span><div><strong>Move.</strong> Two trips with the trailer. Eight people, one morning.</div></li>
+<li><span>15 March</span><div><strong>Empty the shed.</strong> Leaves two weeks before the lease ends.</div></li>
+<li><span>31 March</span><div><strong>Hand back the key.</strong></div></li>
+</ol>
+<h2>What could change our mind</h2>
+<ul><li>The rowing club asks for more than 60 a month. Then the shed is cheaper from the fourth year.</li><li>The school agrees to a Sunday key. Then it wins on everything but room.</li></ul>
+</main>
+</body>
+</html>

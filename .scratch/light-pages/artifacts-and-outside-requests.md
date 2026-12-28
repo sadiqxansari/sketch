@@ -18,7 +18,7 @@ From the public docs: code.claude.com/docs/en/artifacts and three support.claude
 
 ## Eight invented artifacts in Sketch's frame
 
-`samples/` in `../html-pages/`. The frame has an origin of its own (`sandbox` without `allow-same-origin`), as it must.
+The samples are in `../html-pages/samples/`. The frame has an origin of its own (`sandbox` without `allow-same-origin`), as it must.
 
 | Kind | As it is today | What it would need |
 |---|---|---|
