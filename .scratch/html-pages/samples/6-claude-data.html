@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Garden log</title><style>body{font:16px system-ui;max-width:560px;margin:40px auto}</style></head><body>
+<h1>Garden log</h1><p id="state">Loading saved rows…</p><ul id="rows"><li>Sample row: first tomato</li></ul>
+<button id="ask">Ask Claude for a tip</button><p id="answer"></p>
+<script>
+(async()=>{
+ const db=await window.claude.use('db');
+ if(!db){state.textContent='Saved rows are not available here.';window.outcome='no-db'}
+ const sample=await window.claude.use('sample');
+ if(!sample){ask.hidden=true}else ask.onclick=async()=>{answer.textContent=(await sample('One gardening tip')).text};
+})().catch(e=>{window.outcome='crash: '+e.message});
+</script></body></html>

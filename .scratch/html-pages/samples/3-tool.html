@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Picnic packing list</title>
+<style>body{font:16px system-ui;max-width:480px;margin:40px auto;padding:0 16px}li{padding:6px 0}</style></head><body>
+<h1>Picnic packing list</h1><form id="f"><input id="item" placeholder="Add something" required><button>Add</button></form>
+<ul id="list"></ul><button id="clear">Clear all</button>
+<script>
+let items=JSON.parse(localStorage.getItem('picnic')||'["Blanket","Plums"]');
+function draw(){list.innerHTML='';for(const t of items){const li=document.createElement('li');li.textContent=t;list.append(li)}localStorage.setItem('picnic',JSON.stringify(items))}
+f.onsubmit=e=>{e.preventDefault();items.push(item.value);item.value='';draw()};
+clear.onclick=()=>{if(confirm('Clear everything?')){items=[];draw()}};draw();window.booted=true;
+</script></body></html>

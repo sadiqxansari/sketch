@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper kite field report</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap">
+<style>
+:root{--bg:#fff;--ink:#1d1d1f;--soft:#667}@media(prefers-color-scheme:dark){:root{--bg:#15161a;--ink:#eee;--soft:#99a}}
+:root[data-theme=dark]{--bg:#15161a;--ink:#eee;--soft:#99a}:root[data-theme=light]{--bg:#fff;--ink:#1d1d1f;--soft:#667}
+body{font:17px/1.65 Lora,Georgia,serif;background:var(--bg);color:var(--ink);max-width:680px;margin:0 auto;padding:48px 24px}
+nav a{display:block;color:var(--soft)}h2{margin-top:56px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #8884;padding:8px;text-align:left}
+</style></head><body>
+<h1>Paper kite field report</h1><p>Three afternoons, twelve kites, one windy hill. All figures are invented.</p>
+<nav id="toc"></nav><button id="print" onclick="window.print()">Print</button>
+<p><a id="out" href="https://example.com/kites">Where the paper came from</a></p>
+<main id="main"></main>
+<script>
+const parts=['Summary','Method','Wind','Paper','Tails','Results','What broke','Next season'];
+main.innerHTML=parts.map((p,i)=>`<h2 id="s${i}">${p}</h2>`+`<p>${'The kite climbed, held for a while, and came down in the long grass. '.repeat(9)}</p>`.repeat(3)+(p=='Results'?'<table><tr><th>Kite</th><th>Minutes aloft</th></tr>'+['Red','Blue','Striped'].map((k,j)=>`<tr><td>${k}</td><td>${12+j*7}</td></tr>`).join('')+'</table>':'')).join('');
+toc.innerHTML=parts.map((p,i)=>`<a href="#s${i}">${p}</a>`).join('');
+</script></body></html>

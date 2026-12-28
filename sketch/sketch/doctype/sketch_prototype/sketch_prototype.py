@@ -20,6 +20,7 @@ class SketchPrototype(Document):
 		annotations: DF.LongText | None
 		annotations_epoch: DF.Int
 		is_public: DF.Check
+		kind: DF.Literal["Vue", "HTML"]
 		like_count: DF.Int
 		pending_changes: DF.LongText | None
 		moved_from_pin: DF.Data | None

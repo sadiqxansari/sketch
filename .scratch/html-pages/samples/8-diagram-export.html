@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tea making, step by step</title><style>body{font:16px system-ui;max-width:760px;margin:40px auto}</style></head><body>
+<h1>Tea making, step by step</h1><div id="d"></div>
+<button id="csv">Download CSV</button> <button id="copy">Copy</button> <button id="pop">Open the kettle guide</button>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:false});
+d.innerHTML=(await mermaid.render('g','flowchart LR; Kettle-->Pot-->Cup')).svg;window.diagram=true;
+</script>
+<script>
+csv.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['step,minutes\nBoil,4\n']));a.download='tea.csv';a.click()};
+copy.onclick=()=>navigator.clipboard.writeText('Boil, pour, wait').then(()=>window.copied='yes',e=>window.copied='no: '+e.message);
+pop.onclick=()=>{window.popped=!!window.open('https://example.com/kettle','_blank')};
+</script></body></html>

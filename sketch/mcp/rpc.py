@@ -333,7 +333,7 @@ def handle_tools_list(params: dict, modern: bool) -> dict:
 					"annotations": surface.annotations(tool.name),
 					**({"outputSchema": tool.output_schema} if tool.output_schema else {}),
 				}
-				for tool in surface.TOOLS.values()
+				for tool in surface.offered().values()
 			]
 		},
 		modern,
@@ -367,7 +367,7 @@ def handle_resources_read(params: dict, modern: bool) -> dict:
 
 def handle_tools_call(params: dict, modern: bool) -> dict:
 	name = params.get("name")
-	if not isinstance(name, str) or name not in surface.TOOLS:
+	if not isinstance(name, str) or name not in surface.offered():
 		raise RpcError(-32602, f"Unknown tool: {name}")
 	arguments = params.get("arguments", {})
 	if not isinstance(arguments, dict):

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tip splitter</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script></head><body class="bg-slate-100">
+<div id="root"></div>
+<script type="text/babel">
+function App(){const [n,setN]=React.useState(2);return <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-xl shadow"><h1 className="text-2xl font-bold">Tip splitter</h1><p id="each" className="text-4xl my-4">{(60/n).toFixed(2)}</p><button id="more" className="px-4 py-2 rounded bg-blue-600 text-white" onClick={()=>setN(n+1)}>Add a person</button></div>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

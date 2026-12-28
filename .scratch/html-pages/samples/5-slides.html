@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How to fold a boat</title>
+<style>html,body{margin:0;height:100%}#deck{display:flex;height:100vh;overflow-x:auto;scroll-snap-type:x mandatory}section{flex:0 0 100%;scroll-snap-align:start;display:grid;place-content:center;text-align:center;font:600 48px system-ui;color:#fff}section:nth-child(1){background:#2456a6}section:nth-child(2){background:#1c7c54}section:nth-child(3){background:#a63d40}#bar{position:fixed;bottom:16px;left:16px}</style></head><body>
+<div id="deck"><section id="one">How to fold a boat</section><section id="two">Fold it in half</section><section id="three">Float it</section></div>
+<div id="bar"><button id="full">Full screen</button> <span id="n">1 / 3</span></div>
+<script>
+let i=0;const all=[...document.querySelectorAll('section')];
+function go(k){i=Math.max(0,Math.min(all.length-1,k));all[i].scrollIntoView();n.textContent=`${i+1} / 3`;location.hash=all[i].id}
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(i+1);if(e.key=='ArrowLeft')go(i-1)});
+full.onclick=()=>document.documentElement.requestFullscreen().then(()=>window.wentFull=true,e=>window.fullError=e.message);
+</script></body></html>
